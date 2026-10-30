@@ -90,8 +90,7 @@ if (!surface_exists(surf_lighting)) {
 
 surface_set_target(surf_lighting);
 
-var _darkness_max = 0.5;
-var _darkness = _darkness_max * global.light_change_progress;
+var _darkness = darkness_max * global.light_change_progress;
 
 draw_clear_alpha(c_black, _darkness);
 
@@ -114,7 +113,7 @@ for (var _i = 0; _i < instance_number(obj_wo_streetlamp); _i++) {
 		var _y = _streetlamp.y;
 		var _height = _streetlamp.sprite_height;
 		gpu_set_blendmode(bm_add);
-		draw_sprite_ext(spr_light_1, 0, _x - _cx, _y - _cy - (_height - 20), 1, 1, 0, c_white, 0.5);
+		draw_sprite_ext(spr_light_1, 0, _x - _cx, _y - _cy - (_height - 20), 1, 1, 0, c_white, 0.35);
 	}
 }
     
@@ -139,8 +138,17 @@ if (global.light_night) {
         }
         draw_sprite_ext(_sprite, 0, x - _cx, y - _cy, image_xscale, image_yscale, 0, c_white, 1);
     }
-	
-	
+	gpu_set_blendmode(bm_add);
+    with (obj_nev_van) {
+        var _sprite;
+        switch (sprite_index) {
+            case spr_nev_van_side:
+            case spr_nev_van_side_moving: _sprite = spr_nev_van_side_lights; break;
+            case spr_nev_van_up:          _sprite = spr_nev_van_up_lights;   break;
+            case spr_nev_van_down:        _sprite = spr_nev_van_down_lights; break;
+        }
+        draw_sprite_ext(_sprite, 0, x - _cx, y - _cy, image_xscale, image_yscale, 0, c_white, 0.35);
+    }
 }
 
 gpu_set_blendmode(bm_normal);

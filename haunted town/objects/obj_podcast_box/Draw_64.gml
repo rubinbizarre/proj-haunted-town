@@ -178,8 +178,7 @@ if (!global.display_end_of_day) {
 		#region draw podcast box
 		var _surf_w = surface_get_width(podcast_surface);
 		var _surf_h = surface_get_height(podcast_surface);
-	
-		// draw clickable tab thingy
+		
 		var _tab_w = 128;
 		var _tab_h = 128;
 		var _tab_x2 = _surf_w * 0.72;
@@ -188,24 +187,30 @@ if (!global.display_end_of_day) {
 		var _tab_y2 = _tab_y1 + _tab_h;
 		var _tab_r = 16;
 		var _tab_r_inner = _tab_r*0.8;
-		//var _tab_border = 6;
-		draw_set_colour(#b4a4ff);
-		draw_roundrect_ext(_tab_x1, _tab_y1, _tab_x2, _tab_y2, _tab_r, _tab_r, false);
-		if (tab_hover) draw_set_colour(#444444); else draw_set_colour(#333333);
-		draw_roundrect_ext(_tab_x1 + tab_border, _tab_y1 + tab_border, _tab_x2 - tab_border, _tab_y2 - tab_border, _tab_r_inner, _tab_r_inner, false);
-		draw_set_colour(c_white);
-		draw_set_halign(fa_center);
-		draw_set_valign(fa_middle);
-		draw_set_font(font_main_header);
-		//var _tab_char = "<";
-		//if (display_active) _tab_char = ">";
 		var _tab_char = (display_active) ? ">" : "<";
 		var _tab_char_x = (_tab_x1 + _tab_x2)/2.02;
 		var _tab_char_y = ((_tab_y1 +_tab_y2) / 2) - 8;
-		draw_text(_tab_char_x, _tab_char_y, _tab_char);
-		draw_set_font(font_main_sub);
-		draw_set_colour(#dbdbdb);
-		draw_text(_tab_char_x, _tab_char_y + 36, "[tab]");
+		
+		if (global.hud) {
+			// draw clickable tab thingy
+			
+			//var _tab_border = 6;
+			draw_set_colour(#b4a4ff);
+			draw_roundrect_ext(_tab_x1, _tab_y1, _tab_x2, _tab_y2, _tab_r, _tab_r, false);
+			if (tab_hover) draw_set_colour(#444444); else draw_set_colour(#333333);
+			draw_roundrect_ext(_tab_x1 + tab_border, _tab_y1 + tab_border, _tab_x2 - tab_border, _tab_y2 - tab_border, _tab_r_inner, _tab_r_inner, false);
+			draw_set_colour(c_white);
+			draw_set_halign(fa_center);
+			draw_set_valign(fa_middle);
+			draw_set_font(font_main_header);
+			//var _tab_char = "<";
+			//if (display_active) _tab_char = ">";
+			
+			draw_text(_tab_char_x, _tab_char_y, _tab_char);
+			draw_set_font(font_main_sub);
+			draw_set_colour(#dbdbdb);
+			draw_text(_tab_char_x, _tab_char_y + 36, "[tab]");
+		}
 		
 		// draw bg label for this podcast-box
 		draw_set_halign(fa_left);

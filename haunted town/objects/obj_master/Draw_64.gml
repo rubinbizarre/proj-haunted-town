@@ -369,7 +369,12 @@ switch (room) {
 				case 3: _phase = " 3/3"; break;
 				default: break;
 			}
-			var _obj_lower = objective + _phase;
+			var _obj_lower = "Spook Nev";
+			if (global.super_haunt_active) {
+				_obj_lower = objective + _phase;
+			} else {
+				_obj_lower = "Spook Villagers";
+			}
 			_x = _gui_w/2;
 			_y = 35;
 			draw_set_halign(fa_center);
